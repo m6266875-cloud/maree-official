@@ -1,13 +1,10 @@
-import { db } from "@/db";
-import { sql } from "drizzle-orm";
+// Frontend-only project — no database, no backend services.
+// This route only exists for the Next.js compatibility shim used by
+// the platform's type generation step. The shipped app is the Vite
+// SPA in /src, which serves a static /api/health file from /public.
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export async function GET() {
-  try {
-    await db.execute(sql`select 1`);
-    return Response.json({ ok: true });
-  } catch {
-    return Response.json({ ok: false }, { status: 500 });
-  }
+  return Response.json({ status: "ok", service: "Maree", mode: "frontend-only" });
 }

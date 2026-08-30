@@ -1,17 +1,18 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Vite dev server proxies /api to the Express backend.
+// Frontend-only build. No API proxy, no backend — all product data
+// is bundled locally from src/data/products.js.
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    proxy: {
-      "/api": {
-        target: "http://localhost:4600",
-        changeOrigin: true,
-      },
-    },
+    host: true,
+  },
+  preview: {
+    port: Number(process.env.PORT) || 3000,
+    host: true,
+    allowedHosts: true,
   },
   build: {
     outDir: "dist",
